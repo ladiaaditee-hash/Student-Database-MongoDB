@@ -1,0 +1,28 @@
+// Create database
+use StudentDB
+
+// Create collection
+db.createCollection("students")
+
+// Insert student records
+db.students.insertMany([
+  {name: "Priya Sharma", age: 20, course: "BSc Computer Science", marks: 85},
+  {name: "Rahul Patil", age: 21, course: "BSc IT", marks: 78},
+  {name: "Sneha Joshi", age: 19, course: "BSc Computer Science", marks: 92},
+  {name: "Aman Gupta", age: 20, course: "BCA", marks: 81}
+])
+
+// Retrieve records
+db.students.find()
+
+// Update record
+db.students.updateOne(
+  {name: "Rahul Patil"},
+  {$set: {marks: 88}}
+)
+
+// Delete record
+db.students.deleteOne({name: "Aman Gupta"})
+
+// Display final records
+db.students.find()
